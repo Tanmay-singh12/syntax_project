@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Quiz App</title>
+  <style>
+    
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      
+    }
+    
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: #cdd1de;
+      color: white;
+    }
+
+    button:hover {
+      background: #bfc1c7;
+    }
+
+    #timer {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    #questionText {
+      margin-bottom: 15px;
+    }
+
+    #options button {
+      background: #f3f4f6;
+      color: #111;
+      text-align: left;
+      border: 1px solid #ddd;
+      margin-bottom: 10px;
+    }
+
+    #options button.selected {
+      background: #dbeafe;
+      border-color: #2563eb;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .nav-buttons button {
+      width: 100%;
+    }
+
+    #resultBox {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .feedback {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+
+
+     .history-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      background: #fafafa;
+    }
+
+    .history-item h4 {
+      margin: 0 0 8px;
+    }
+
+    .history-meta {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .history-question {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Smart Quiz App</h2>
+
+<!-- Wrap this -->
+
+    <div id="setupScreen">
+      <input type="text" id="topicInput" placeholder="Enter Topic (e.g. JS)" />
+      <input type="number" id="questionCountInput" placeholder="Enter number of questions" />
+      <input type="number" id="timeInput" placeholder="Enter time in minutes" />
+      <input type="text" id="difficultyInput" placeholder="Enter difficulty (easy, medium, hard)" />
+      <button id="startBtn">Start Quiz</button>
+      <button id="historyBtn" class="secondary-btn">Show History</button>
+    </div>
+
+
+
+<!-- Hide this initially -->
+
+    <div id="quizScreen" style="display: none;">
+      <div id="timer">00:00</div>
+
+      <div id="questionBox">
+        <h3 id="questionText"></h3>
+        <div id="options"></div>
+      </div>
+
+      <div class="nav-buttons">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+      </div>
+
+      <button id="submitBtn">Submit Quiz</button>
+
+      <div id="resultBox"></div>
+    </div>
+
+    <div id="historyScreen" class="hidden">
+      <h3>Quiz History</h3>
+      <div id="historyBox"></div>
+    </div>
+  </div>
+
+    <script src="app.js"></script>  
+</body>
+</html>     
+
